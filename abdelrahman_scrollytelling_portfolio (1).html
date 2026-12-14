@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>عبد الرحمن محمد فوزي — أُعلِّم. أُبدِع. أَبني.</title>
+<meta name="description" content="مدرس رياضيات، صانع محتوى تعليمي، مؤسس أكاديمية الفرسان، مطوّر برمجيات تعليمية، مؤلف، ومقدم بودكاست كويكر." />
+<meta property="og:title" content="عبد الرحمن محمد فوزي — عبدالرحمن فوزي" />
+<meta property="og:description" content="I Teach. I Create. I Build." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#08080A" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#08080A;
+  --ink-2:#0E0E12;
+  --ink-3:#14141A;
+  --paper:#EFECE6;
+  --paper-dim:#9A958C;
+  --gold:#E2A856;
+  --gold-glow:rgba(226,168,86,.16);
+  --teal:#7FA6B0;
+  --line:rgba(239,236,230,.09);
+  --line-strong:rgba(239,236,230,.2);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-spring:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(20px,5.5vw,88px);
+  --font-display:'Fraunces',serif;
+  --font-body:'Inter',sans-serif;
+}
+html[lang="ar"]{
+  --font-display:'Amiri',serif;
+  --font-body:'Tajawal',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{
+  background:var(--ink);color:var(--paper);
+  font-family:var(--font-body);font-weight:300;
+  line-height:1.75;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+::selection{background:var(--gold);color:var(--ink)}
+
+/* ============ FOCUS & ACCESSIBILITY ============ */
+:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:4px;
+  border-radius:4px;
+}
+
+/* ============ OVERLAYS ============ */
+.grain{
+  position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+.progress{
+  position:fixed;top:0;inset-inline-start:0;height:2px;width:0;
+  background:linear-gradient(90deg,var(--gold),var(--teal));z-index:220;
+  transition:width .1s linear;
+}
+.cursor-spotlight{
+  position:fixed;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(650px circle at var(--cx, 50%) var(--cy, 50%), rgba(226,168,86,.045), transparent 65%);
+  transition:opacity .4s;
+}
+@media(hover:none){.cursor-spotlight{display:none}}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;inset-inline:0;z-index:160;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px var(--pad);
+  transition:padding .4s var(--ease),background .4s var(--ease),backdrop-filter .4s var(--ease),border-color .4s;
+  border-bottom:1px solid transparent;
+}
+.nav.is-scrolled{
+  padding-block:14px;
+  background:rgba(8,8,10,.78);
+  backdrop-filter:blur(16px) saturate(1.25);
+  border-bottom-color:var(--line);
+}
+.nav__brand{
+  font-family:var(--font-display);font-size:clamp(16px,1.7vw,21px);
+  font-weight:400;letter-spacing:.01em;display:flex;align-items:center;gap:.65rem;
+}
+.nav__brand span.dot{
+  width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none;
+  box-shadow:0 0 12px var(--gold);
+}
+.nav__links{
+  display:flex;align-items:center;gap:clamp(4px,1vw,10px);
+  background:rgba(239,236,230,.025);
+  border:1px solid var(--line);
+  padding:5px 8px;border-radius:100px;
+}
+.nav__link{
+  font-size:12.5px;font-weight:400;letter-spacing:.02em;color:var(--paper-dim);
+  position:relative;padding:6px 11px;border-radius:100px;
+  transition:color .3s,background .3s;
+}
+.nav__link:hover{color:var(--paper)}
+.nav__link.is-active{
+  color:var(--ink);background:var(--gold);font-weight:500;
+}
+.nav__actions{display:flex;align-items:center;gap:12px}
+.lang-btn{
+  font-size:12px;font-weight:500;letter-spacing:.08em;border:1px solid var(--line-strong);
+  padding:8px 16px;border-radius:100px;transition:.35s var(--ease);
+  background:rgba(239,236,230,.02);
+}
+.lang-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(226,168,86,.08)}
+.burger{display:none;width:40px;height:40px;position:relative;border:1px solid var(--line);border-radius:50%}
+.burger i{
+  position:absolute;inset-inline:10px;height:1.5px;background:var(--paper);
+  transition:.4s var(--ease);
+}
+.burger i:nth-child(1){top:15px}
+.burger i:nth-child(2){top:23px}
+.burger.open i:nth-child(1){top:19px;transform:rotate(45deg);background:var(--gold)}
+.burger.open i:nth-child(2){top:19px;transform:rotate(-45deg);background:var(--gold)}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100svh;position:relative;display:flex;flex-direction:column;
+  justify-content:center;padding:130px var(--pad) 90px;overflow:hidden;
+}
+.hero__bg{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 65% 55% at 82% 12%, rgba(226,168,86,.14), transparent 62%),
+    radial-gradient(ellipse 55% 50% at 8% 88%, rgba(127,166,176,.11), transparent 60%);
+}
+.hero__grid{
+  position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.45;
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:clamp(64px,9vw,120px) clamp(64px,9vw,120px);
+  mask-image:radial-gradient(ellipse 85% 75% at 50% 42%,#000 25%,transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 42%,#000 25%,transparent 80%);
+}
+.hero__glyphs{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  font-family:var(--font-display);color:var(--paper);opacity:.055;
+  user-select:none;
+}
+.hero__glyphs span{
+  position:absolute;font-size:clamp(44px,7.5vw,116px);font-weight:300;
+  animation:floatGlyph 9s ease-in-out infinite alternate;
+}
+.hero__glyphs span:nth-child(2){animation-delay:-2.5s;animation-duration:11s}
+.hero__glyphs span:nth-child(3){animation-delay:-5s;animation-duration:10s}
+.hero__glyphs span:nth-child(4){animation-delay:-7s;animation-duration:12s}
+@keyframes floatGlyph{
+  0%{transform:translateY(0) rotate(-3deg)}
+  100%{transform:translateY(-18px) rotate(4deg)}
+}
+.hero__inner{position:relative;z-index:2;max-width:1220px;width:100%;margin-inline:auto}
+.kicker{
+  display:inline-flex;align-items:center;gap:.75rem;
+  font-size:12px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:clamp(20px,3.5vh,34px);
+  padding:6px 14px;border-radius:100px;
+  border:1px solid rgba(226,168,86,.25);background:rgba(226,168,86,.05);
+}
+html[lang="ar"] .kicker{letter-spacing:.04em}
+.hero__name{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(26px,3.8vw,44px);line-height:1.2;
+  color:var(--paper);margin-bottom:.25em;
+}
+.hero__title{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(54px,11.5vw,156px);line-height:.98;letter-spacing:-.025em;
+  display:flex;flex-direction:column;
+}
+html[lang="ar"] .hero__title{letter-spacing:0;line-height:1.06}
+.hero__title em{font-style:normal;display:block;overflow:hidden;padding-block:2px}
+.hero__title em span{display:block}
+.hero__title em:nth-child(2) span{
+  color:var(--gold);
+  text-shadow:0 12px 40px rgba(226,168,86,.22);
+}
+.hero__title em:nth-child(3) span{
+  color:transparent;-webkit-text-stroke:1.2px rgba(239,236,230,.32);
+  transition:-webkit-text-stroke-color .5s,color .5s;
+}
+.hero__title em:nth-child(3):hover span{
+  color:rgba(239,236,230,.08);
+  -webkit-text-stroke-color:var(--teal);
+}
+.hero__sub{
+  margin-top:clamp(24px,3.8vh,40px);max-width:48ch;
+  font-size:clamp(15.5px,1.7vw,19.5px);color:var(--paper-dim);line-height:1.75;
+}
+.hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(30px,4vh,46px)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.75rem;
+  padding:15px 32px;border-radius:100px;font-size:14px;font-weight:500;letter-spacing:.02em;
+  border:1px solid var(--line-strong);transition:all .4s var(--ease-spring);position:relative;overflow:hidden;
+}
+.btn--primary{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn--primary:hover{
+  background:var(--gold);border-color:var(--gold);color:var(--ink);
+  transform:translateY(-2px);box-shadow:0 12px 28px -8px rgba(226,168,86,.4);
+}
+.btn--ghost{background:rgba(239,236,230,.02)}
+.btn--ghost:hover{
+  border-color:var(--gold);color:var(--gold);background:rgba(226,168,86,.07);
+  transform:translateY(-2px);
+}
+.btn svg{width:16px;height:16px;transition:transform .4s var(--ease)}
+html[dir="rtl"] .btn--arrow svg{transform:scaleX(-1)}
+.btn:hover svg{transform:translateX(4px)}
+html[dir="rtl"] .btn:hover svg{transform:translateX(-4px) scaleX(-1)}
+.btn--wa svg{transform:none !important}
+.btn--wa:hover svg{transform:scale(1.1) !important}
+
+.hero__scroll{
+  position:absolute;bottom:30px;inset-inline-start:var(--pad);z-index:2;
+  display:flex;align-items:center;gap:.85rem;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--paper-dim);
+}
+html[lang="ar"] .hero__scroll{letter-spacing:.04em}
+.hero__scroll i{
+  display:block;width:1.5px;height:42px;background:linear-gradient(var(--gold),transparent);
+  animation:pulse 2.4s var(--ease) infinite;
+}
+@keyframes pulse{0%,100%{opacity:.35;transform:scaleY(.65)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ============ SECTION SHELL ============ */
+.section{padding:clamp(96px,14vh,175px) var(--pad);position:relative;z-index:2}
+.wrap{max-width:1220px;margin-inline:auto}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:clamp(48px,7vh,84px)}
+.sec-head__label{
+  font-size:11.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;
+}
+html[lang="ar"] .sec-head__label{letter-spacing:.05em}
+.sec-head__label::before{content:'';width:26px;height:1.5px;background:var(--gold)}
+.sec-title{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(34px,5.4vw,66px);line-height:1.08;letter-spacing:-.02em;max-width:18ch;
+}
+html[lang="ar"] .sec-title{letter-spacing:0;line-height:1.15}
+.sec-desc{max-width:44ch;color:var(--paper-dim);font-size:clamp(14.5px,1.5vw,16.5px);line-height:1.7}
+
+/* ============ ABOUT ============ */
+.about__grid{display:grid;grid-template-columns:1fr;gap:clamp(44px,6vw,88px)}
+@media(min-width:900px){.about__grid{grid-template-columns:.82fr 1.18fr;align-items:center}}
+.about__portrait{
+  aspect-ratio:3/4;border-radius:12px;border:1px solid var(--line-strong);
+  background:
+    radial-gradient(circle at 50% 35%,rgba(226,168,86,.18),transparent 65%),
+    linear-gradient(180deg,var(--ink-3),var(--ink-2));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  position:relative;overflow:hidden;
+  box-shadow:0 24px 60px -20px rgba(0,0,0,.7);
+}
+.about__portrait::before{
+  content:'';position:absolute;inset:12px;border:1px dashed rgba(239,236,230,.12);
+  border-radius:8px;pointer-events:none;
+}
+.about__portrait::after{
+  content:'صورة شخصية · قيد الإضافة';position:absolute;bottom:24px;
+  font-size:11px;letter-spacing:.08em;color:var(--paper-dim);
+  background:rgba(8,8,10,.6);padding:5px 14px;border-radius:100px;border:1px solid var(--line);
+}
+html[lang="en"] .about__portrait::after{content:'Portrait · pending'}
+.about__portrait svg{width:clamp(56px,8vw,82px);opacity:.26;color:var(--gold)}
+.about__portrait.has-image::before,
+.about__portrait.has-image::after{display:none;}
+.about__portrait.has-image img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  border-radius:11px;z-index:2;
+}
+.about__portrait.has-image svg{position:relative;z-index:1}
+.about__body p{font-size:clamp(16px,1.75vw,19px);color:var(--paper-dim);margin-bottom:1.5em;max-width:56ch;line-height:1.85}
+.about__body p strong{color:var(--paper);font-weight:500;border-bottom:1px solid rgba(226,168,86,.4)}
+.roles-wrap{margin-top:2.2rem;padding-top:1.8rem;border-top:1px solid var(--line)}
+.roles-title{font-size:12px;color:var(--paper-dim);margin-bottom:1rem;display:block;letter-spacing:.06em}
+.roles{display:flex;flex-wrap:wrap;gap:10px}
+.role{
+  font-size:13px;font-weight:400;padding:9px 18px;border-radius:100px;
+  border:1px solid var(--line-strong);color:var(--paper);
+  background:rgba(239,236,230,.02);transition:.35s var(--ease);
+}
+.role:hover{border-color:var(--gold);color:var(--gold);background:rgba(226,168,86,.07);transform:translateY(-2px)}
+
+/* ============ LESSONS ============ */
+.grades-grid{
+  display:grid;grid-template-columns:1fr;gap:16px;
+  margin-bottom:clamp(28px,4vh,42px);
+}
+@media(min-width:680px){.grades-grid{grid-template-columns:repeat(3,1fr)}}
+.grade{
+  position:relative;border:1px solid var(--line);border-radius:12px;
+  padding:clamp(24px,3vw,32px);background:linear-gradient(165deg,var(--ink-3),var(--ink-2));
+  display:flex;flex-direction:column;gap:.75rem;overflow:hidden;
+  transition:border-color .4s var(--ease),transform .4s var(--ease-spring),box-shadow .4s var(--ease);
+}
+.grade:hover{
+  border-color:rgba(226,168,86,.45);transform:translateY(-4px);
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.75);
+}
+.grade__top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:.3rem}
+.grade__num{
+  font-family:var(--font-display);font-size:13px;color:var(--gold);
+  letter-spacing:.1em;opacity:.85;
+}
+.grade__glyph{
+  font-family:var(--font-display);font-size:30px;line-height:1;
+  color:var(--paper);opacity:.15;
+}
+.grade__title{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(20px,2.2vw,26px);line-height:1.25;color:var(--paper);
+}
+.grade__subject{font-size:13.5px;color:var(--paper-dim);line-height:1.6;margin-bottom:.4rem}
+.mode-badges{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:.75rem;
+  border-top:1px solid var(--line);
+}
+.mode{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11.5px;font-weight:500;letter-spacing:.05em;
+  padding:5px 12px;border-radius:100px;
+  border:1px solid var(--line-strong);color:var(--paper-dim);
+  background:rgba(255,255,255,.02);
+}
+.mode::before{
+  content:'';width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.9;
+}
+.mode--online{border-color:rgba(127,166,176,.45);color:var(--teal);background:rgba(127,166,176,.08)}
+.mode--onsite{border-color:rgba(226,168,86,.4);color:var(--gold);background:rgba(226,168,86,.08)}
+
+.booking{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  padding:clamp(24px,3.5vw,36px);border-radius:12px;
+  border:1px solid rgba(226,168,86,.3);
+  background:
+    radial-gradient(ellipse 60% 100% at 100% 0%, rgba(226,168,86,.12), transparent 60%),
+    linear-gradient(135deg,rgba(226,168,86,.08),rgba(127,166,176,.03));
+}
+.booking h3{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(22px,2.6vw,30px);margin-bottom:.4rem;color:var(--paper);
+}
+.booking p{font-size:14.5px;color:var(--paper-dim);max-width:52ch;line-height:1.7}
+
+/* ============ PROJECTS ============ */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(28px,4vh,42px);
+}
+.filter-btn{
+  font-size:12.5px;padding:7px 16px;border-radius:100px;
+  border:1px solid var(--line);color:var(--paper-dim);
+  transition:all .3s var(--ease);
+}
+.filter-btn:hover{border-color:var(--line-strong);color:var(--paper)}
+.filter-btn.is-active{
+  background:rgba(226,168,86,.14);border-color:var(--gold);color:var(--gold);font-weight:500;
+}
+
+.proj-grid{display:grid;grid-template-columns:1fr;gap:clamp(18px,2.2vw,26px)}
+@media(min-width:680px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.proj-grid{grid-template-columns:repeat(3,1fr)}}
+.card{
+  position:relative;border:1px solid var(--line);border-radius:12px;
+  padding:clamp(26px,3vw,36px);min-height:290px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:linear-gradient(165deg,var(--ink-3),var(--ink-2));
+  overflow:hidden;transition:border-color .45s var(--ease),transform .45s var(--ease-spring),box-shadow .45s var(--ease);
+}
+.card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(226,168,86,.15),transparent 58%);
+  opacity:0;transition:opacity .5s;pointer-events:none;
+}
+.card:hover{
+  border-color:rgba(226,168,86,.45);transform:translateY(-5px);
+  box-shadow:0 20px 45px -18px rgba(0,0,0,.8);
+}
+.card:hover::before{opacity:1}
+.card__top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:1.4rem}
+.card__idx{
+  font-family:var(--font-display);font-size:13px;color:var(--paper-dim);
+  letter-spacing:.1em;opacity:.8;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:500;letter-spacing:.06em;
+  padding:5px 12px;border-radius:100px;border:1px solid var(--line-strong);color:var(--paper-dim);
+  background:rgba(255,255,255,.02);
+}
+.badge--live{
+  border-color:rgba(226,168,86,.45);color:var(--gold);background:rgba(226,168,86,.08);
+}
+.badge--live::before{
+  content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 8px var(--gold);animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.badge--soon{border-color:var(--line);color:var(--paper-dim)}
+.card__body h3{
+  font-family:var(--font-display);font-weight:400;font-size:clamp(22px,2.4vw,28px);
+  line-height:1.25;margin-bottom:.6em;color:var(--paper);
+}
+.card__body p{font-size:14.5px;color:var(--paper-dim);line-height:1.7}
+.card__foot{
+  display:inline-flex;align-items:center;gap:.65rem;margin-top:1.8rem;padding-top:1.1rem;
+  border-top:1px solid var(--line);font-size:13px;font-weight:500;letter-spacing:.03em;
+  transition:color .3s;
+}
+.card__foot .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.card a.card__foot{color:var(--paper)}
+.card a.card__foot:hover{color:var(--gold)}
+.card a.card__foot svg{width:14px;height:14px;transition:transform .35s var(--ease)}
+html[dir="rtl"] .card a.card__foot svg{transform:scaleX(-1)}
+.card a.card__foot:hover svg{transform:translateX(4px)}
+html[dir="rtl"] .card a.card__foot:hover svg{transform:translateX(-4px) scaleX(-1)}
+
+/* ============ ONGOING WORK (rows) ============ */
+.rows{border-top:1px solid var(--line)}
+.row{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(16px,4vw,48px);
+  padding:clamp(28px,4vh,44px) clamp(8px,1.5vw,20px);border-bottom:1px solid var(--line);
+  border-radius:8px;
+  transition:background .4s var(--ease),border-color .4s;
+  position:relative;
+}
+.row:hover{background:rgba(226,168,86,.04)}
+.row__num{
+  font-family:var(--font-display);font-size:13px;color:var(--gold);
+  letter-spacing:.1em;opacity:.85;
+}
+.row__title{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(23px,3.5vw,40px);line-height:1.15;
+  transition:color .35s,transform .45s var(--ease);
+}
+.row:hover .row__title{color:var(--gold);transform:translateX(6px)}
+html[dir="rtl"] .row:hover .row__title{transform:translateX(-6px)}
+.row__meta{
+  font-size:12px;font-weight:500;letter-spacing:.05em;color:var(--paper-dim);
+  padding:5px 12px;border-radius:100px;border:1px solid var(--line);
+  background:var(--ink-2);white-space:nowrap;
+}
+.row__meta.live{border-color:rgba(226,168,86,.4);color:var(--gold);background:rgba(226,168,86,.08)}
+.row__desc{
+  grid-column:2/-1;font-size:14.5px;color:var(--paper-dim);max-width:64ch;
+  margin-top:.5rem;line-height:1.7;
+}
+@media(max-width:700px){
+  .row{grid-template-columns:auto 1fr;padding-inline:4px}
+  .row__meta{grid-column:2;justify-self:start;margin-top:4px}
+}
+
+/* ============ NEWS / EMPTY STATE ============ */
+.news-empty{
+  border:1px dashed var(--line-strong);border-radius:12px;
+  padding:clamp(36px,6vw,64px) clamp(24px,5vw,56px);
+  display:flex;flex-direction:column;align-items:flex-start;gap:16px;
+  background:linear-gradient(160deg,rgba(226,168,86,.05),rgba(127,166,176,.02) 70%);
+}
+.news-empty h3{font-family:var(--font-display);font-weight:400;font-size:clamp(22px,2.8vw,32px);color:var(--paper)}
+.news-empty p{color:var(--paper-dim);font-size:15px;max-width:56ch;line-height:1.8}
+
+/* ============ CONNECT ============ */
+.social{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.social{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:980px){.social{grid-template-columns:repeat(3,1fr)}}
+.social a{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  border:1px solid var(--line);border-radius:10px;padding:20px 24px;
+  transition:all .4s var(--ease-spring);background:var(--ink-2);
+}
+.social a:hover{
+  border-color:var(--gold);background:rgba(226,168,86,.07);
+  transform:translateY(-3px);box-shadow:0 14px 30px -15px rgba(0,0,0,.75);
+}
+.social .name{display:flex;align-items:center;gap:.9rem;font-size:15px;font-weight:400}
+.social svg{width:20px;height:20px;color:var(--paper-dim);transition:color .3s,transform .3s}
+.social a:hover svg{color:var(--gold);transform:scale(1.08)}
+.social .arrow{font-size:16px;color:var(--paper-dim);transition:transform .4s var(--ease),color .3s}
+.social a:hover .arrow{color:var(--gold);transform:translate(3px,-3px)}
+html[dir="rtl"] .social a:hover .arrow{transform:translate(-3px,-3px)}
+
+/* ============ CONTACT ============ */
+.contact{
+  background:radial-gradient(ellipse 70% 80% at 50% 100%, rgba(226,168,86,.08), transparent 70%),
+             linear-gradient(180deg,var(--ink) 0%,var(--ink-2) 100%);
+  border-top:1px solid var(--line);
+}
+.contact__inner{max-width:860px;margin-inline:auto;text-align:center}
+.contact h2{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(38px,7vw,84px);line-height:1.06;margin-bottom:1.2rem;
+}
+.contact p{color:var(--paper-dim);font-size:clamp(15px,1.65vw,18px);max-width:52ch;margin:0 auto 2.6rem;line-height:1.8}
+.contact__cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ============ FOOTER & BACK TO TOP ============ */
+.footer{
+  padding:36px var(--pad);border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  font-size:13px;color:var(--paper-dim);position:relative;z-index:2;
+}
+.back-top{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 16px;border-radius:100px;border:1px solid var(--line);
+  font-size:12px;color:var(--paper-dim);transition:.35s var(--ease);
+}
+.back-top:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+
+/* ============ MOBILE MENU ============ */
+.mobile-menu{
+  position:fixed;inset:0;z-index:150;background:rgba(8,8,10,.96);
+  backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);
+  gap:8px;opacity:0;visibility:hidden;transition:.45s var(--ease);
+}
+.mobile-menu.open{opacity:1;visibility:visible}
+.mobile-menu a{
+  font-family:var(--font-display);font-size:clamp(28px,7vw,44px);font-weight:400;
+  color:var(--paper);padding:10px 0;border-bottom:1px solid var(--line);
+  transition:color .3s,padding-inline-start .3s;
+}
+.mobile-menu a:hover,.mobile-menu a.is-active{color:var(--gold);padding-inline-start:10px}
+
+/* ============ REVEAL ============ */
+[data-reveal]{opacity:0;transform:translateY(24px)}
+.is-in{opacity:1!important;transform:none!important}
+
+@media(max-width:1024px){
+  .nav__links{display:none}
+  .burger{display:block}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  [data-reveal]{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-spotlight" id="spotlight" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a href="#home" class="nav__brand" data-nav="home"><span class="dot"></span><span data-brand>عبد الرحمن فوزي</span></a>
+  <nav class="nav__links" id="navLinks" aria-label="Main"></nav>
+  <div class="nav__actions">
+    <button class="lang-btn" id="langBtn" aria-label="Switch language">EN</button>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu"></div>
+
+<main id="app"></main>
+
+<footer class="footer">
+  <span data-footer-left></span>
+  <button class="back-top" id="backTop" aria-label="Back to top">↑ <span data-top-label>أعلى الصفحة</span></button>
+  <span data-footer-right></span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+
+<script>
+/* =========================================================
+   DATA LAYER — المحتوى والروابط الأصلية محفوظة بالكامل
+   ========================================================= */
+
+const SOCIAL = [
+  { id:'youtube',   label:'YouTube',   url:'https://youtube.com/@mr.raad_22_12?si=olgEWtyWH60ZGFzr' },
+  { id:'spotify',   label:'Spotify',   url:'https://open.spotify.com/show/0RfjU2RyTpXGvK1PmJDQd6' },
+  { id:'linkedin',  label:'LinkedIn',  url:'https://www.linkedin.com/in/abdelrahman-mohamed-456965257' },
+  { id:'facebook',  label:'Facebook',  url:'https://www.facebook.com/share/1NMx2YnTbt/' },
+  { id:'instagram', label:'Instagram', url:'https://www.instagram.com/mr.raad_22_21' },
+  { id:'whatsapp',  label:'WhatsApp',  url:'https://wa.me/message/LM2YYNQ6YRI2F1' }
+];
+
+const BOOK_ORDER_URL = 'https://wa.me/p/27103710202547760/201119182943';
+/* ✅ تم تحديث رابط الصورة الشخصية إلى Google Drive (Direct Link) */
+const PORTRAIT_URL   = 'https://lh3.googleusercontent.com/d/1xWRKVOVeWDY-xvr0AvQSLxieHrGE_gub';
+const LESSONS_BOOK_URL = 'https://wa.me/message/LM2YYNQ6YRI2F1';
+
+const PROJECTS = [
+  { id:'academy', num:'01', status:'dev', url:null, accent:'gold',
+    ar:{ title:'أكاديمية الفرسان التعليمية', desc:'أكاديمية تعليمية أسّستها لتقديم تجربة تعلّم تفاعلية للطلاب، وتطوير أساليب الشرح والتفاعل مع المتعلمين.' },
+    en:{ title:'Al-Forsan Academy', desc:'An educational academy I founded to deliver an interactive learning experience and rethink how students engage with lessons.' } },
+
+  { id:'kwiker', num:'02', status:'live', url:'https://open.spotify.com/show/0RfjU2RyTpXGvK1PmJDQd6',
+    ar:{ title:'بودكاست كويكر', desc:'بودكاست يناقش موضوعات الشباب والتربية والتعليم والحياة، بلغة مصرية بسيطة وقريبة من الناس.' },
+    en:{ title:'Kwiker Podcast', desc:'A podcast on youth, parenting, education and life — in plain Egyptian Arabic, close to people.' } },
+
+  { id:'book', num:'03', status:'live', url:BOOK_ORDER_URL,
+    cta:{ ar:'اطلب عبر واتساب', en:'Order via WhatsApp' },
+    ar:{ title:'أولياء الأمور وتربية الذكور', desc:'كتاب أتناول فيه قضايا التربية والذكور من منظور عملي، موجّه لأولياء الأمور والمربّين. متاح للطلب الآن عبر كتالوج واتساب.' },
+    en:{ title:'Parents & Raising Boys', desc:'A book on parenting and raising boys from a practical perspective, addressed to parents and educators. Now available to order via WhatsApp catalog.' } },
+
+  { id:'youtube', num:'04', status:'live', url:'https://youtube.com/@mr.raad_22_12?si=olgEWtyWH60ZGFzr',
+    ar:{ title:'قناة يوتيوب', desc:'فيديوهات تعليمية في الرياضيات، بشرح مبسّط وأفكار مبتكرة تربط المادة بالحياة اليومية.' },
+    en:{ title:'YouTube Channel', desc:'Educational math videos — simplified explanations and ideas that connect the subject to everyday life.' } },
+
+  { id:'software', num:'05', status:'dev', url:null,
+    ar:{ title:'البرمجيات والألعاب التعليمية', desc:'أدوات وتطبيقات وألعاب تفاعلية أطوّرها لخدمة التعليم، مع اهتمام بتكنولوجيا التعليم والذكاء الاصطناعي.' },
+    en:{ title:'Educational Software & Games', desc:'Interactive tools, apps and games I build for education, with a focus on edtech and AI.' } },
+
+  { id:'content', num:'06', status:'dev', url:null,
+    ar:{ title:'المحتوى والتجارب التعليمية', desc:'مشروعات وتجارب رقمية حول الرياضيات وتاريخها وتكنولوجيا التعليم، قيد التطوير والتوثيق.' },
+    en:{ title:'Educational Content & Experiments', desc:'Digital experiments around mathematics, its history and educational technology — in progress.' } }
+];
+
+const WORK = [
+  { n:'01', ar:{t:'كتابي', d:'«أولياء الأمور وتربية الذكور» — متاح للطلب الآن عبر كتالوج واتساب.', m:'متاح للطلب'}, en:{t:'My Book', d:'“Parents & Raising Boys” — available to order now via WhatsApp catalog.', m:'Available to order'}, live:true },
+  { n:'02', ar:{t:'بودكاست كويكر', d:'صفحة البودكاست مع الحلقات وروابط المنصات.', m:'متاح على Spotify'}, en:{t:'Kwiker Podcast', d:'Podcast page with episodes and platform links.', m:'Live on Spotify'}, live:true },
+  { n:'03', ar:{t:'قناتي على يوتيوب', d:'أحدث الفيديوهات التعليمية وتصنيفات المحتوى.', m:'متاح'}, en:{t:'YouTube Channel', d:'Latest educational videos and content categories.', m:'Live'}, live:true },
+  { n:'04', ar:{t:'أكاديمية الفرسان', d:'التعريف بالأكاديمية وبرامجها وخدماتها.', m:'قيد التطوير'}, en:{t:'Al-Forsan Academy', d:'Academy overview, programs and services.', m:'In progress'} },
+  { n:'05', ar:{t:'البرمجيات والألعاب التعليمية', d:'تطبيقات وأدوات ولقطات من تجارب تفاعلية.', m:'قيد التطوير'}, en:{t:'Educational Software & Games', d:'Apps, tools and interactive experiment previews.', m:'In progress'} },
+  { n:'06', ar:{t:'المحتوى والتجارب التعليمية', d:'أعمال ومشروعات رقمية حول الرياضيات وتكنولوجيا التعليم.', m:'قيد الإعداد'}, en:{t:'Educational Content & Experiments', d:'Digital works around math and educational technology.', m:'In preparation'} }
+];
+
+const ROLES = {
+  ar:['مدرس رياضيات','صانع محتوى تعليمي','مؤسس أكاديمية','مطوّر برمجيات تعليمية','مؤلف','مقدّم بودكاست'],
+  en:['Mathematics Teacher','Educational Creator','Founder','EdTech Developer','Author','Podcast Host']
+};
+
+const I18N = {
+  ar:{
+    brand:'عبد الرحمن فوزي',
+    nav:{home:'الرئيسية',about:'من أنا',lessons:'دروسي',projects:'مشاريعي',work:'أعمالي',news:'آخر الأخبار',contact:'تواصل'},
+    hero:{
+      kicker:'مدرس رياضيات · صانع محتوى · مؤسس',
+      name:'عبد الرحمن محمد فوزي',
+      lines:['أُعلِّم.','أُبدِع.','أَبني.'],
+      sub:'مدرس رياضيات، وصانع محتوى تعليمي، ومؤسس ومطوّر حلول تعليمية. أجمع بين التعليم وصناعة المحتوى والبرمجة والكتابة.',
+      cta1:'استكشف مشاريعي', cta2:'تواصل معي', scroll:'مرّر للأسفل'
+    },
+    about:{
+      label:'من أنا', title:'قصتي مع التعليم',
+      p1:'بدأت من <strong>تدريس الرياضيات</strong> وتبسيط المفاهيم للطلاب — ثم اتسعت المساحة: صناعة محتوى تعليمي على يوتيوب، وتأسيس <strong>أكاديمية الفرسان التعليمية</strong>، وتطوير برمجيات وألعاب تعليمية، والكتابة في التربية، ثم تقديم <strong>بودكاست كويكر</strong>.',
+      p2:'ما يجمع هذه المسارات كلها فكرة واحدة: أن التعلّم يستحق تجربة أفضل — أوضح، وأقرب من الناس، وأكثر إنسانية.',
+      roles:'الأدوار المهنية'
+    },
+    lessons:{
+      label:'الدروس الخصوصية',
+      title:'دروس رياضيات — أون لاين وحضوري',
+      desc:'دروس فردية وجماعية في الرياضيات لطلاب المرحلة الإعدادية — أون لاين أو حضوري بحسب ما يناسبك. الحجز عبر واتساب.',
+      online:'أون لاين',
+      onsite:'حضوري',
+      bookTitle:'احجز الآن',
+      bookDesc:'الحجز متاح عبر واتساب — اختر الصف والنظام المناسب (أون لاين أو حضوري) وأرسل رسالة.',
+      bookCta:'احجز عبر واتساب',
+      gradeSubject:'رياضيات · جبر وهندسة',
+      grades:[
+        { name:'الصف الأول الإعدادي' },
+        { name:'الصف الثاني الإعدادي' },
+        { name:'الصف الثالث الإعدادي' }
+      ]
+    },
+    projects:{
+      label:'مشاريعي', title:'ما أبنيه الآن', desc:'كل مشروع هنا قابل للتوسّع بصفحة مستقلة لاحقًا.',
+      filters:{ all:'الكل', live:'متاح الآن', dev:'قيد التطوير' }
+    },
+    work:{ label:'أعمالي المستمرة', title:'مداخل مباشرة', desc:'كل نشاط رئيسي له مدخل مستقل على الموقع.' },
+    news:{
+      label:'آخر الأخبار', title:'المدونة',
+      emptyTitle:'المدونة جاهزة للنشر',
+      emptyDesc:'هذا القسم مبني بالفعل لاستقبال المقالات والأخبار والتحديثات — لكن المحتوى الحقيقي لم يُضف بعد. لن أنشر مقالًا مؤقتًا أو معلومة غير صحيحة. بانتظار أول تدوينة منك.',
+      cta:'آخر الأخبار'
+    },
+    connect:{ label:'تابعني', title:'أين تجدني', desc:'روابط مباشرة لحساباتي ومنصاتي الحقيقية.' },
+    contact:{ title:'لنتحدث', desc:'للتدريس، صناعة المحتوى، المشروعات التعليمية، تطوير البرمجيات، أو التعاون الإعلامي والبودكاست.', cta1:'تواصل عبر واتساب', cta2:'LinkedIn' },
+    status:{ live:'متاح', dev:'قيد التطوير', soon:'قريبًا', view:'زيارة', soon_label:'قريبًا' },
+    footer:{ left:'© 2025 عبد الرحمن محمد فوزي', right:'صُنع بعناية', top:'أعلى الصفحة' },
+    lang:'EN'
+  },
+  en:{
+    brand:'Abdelrahman Fawzy',
+    nav:{home:'Home',about:'About',lessons:'Lessons',projects:'Projects',work:'Ongoing',news:'Journal',contact:'Contact'},
+    hero:{
+      kicker:'Mathematics Teacher · Creator · Founder',
+      name:'Abdelrahman Mohamed Fawzy',
+      lines:['I Teach.','I Create.','I Build.'],
+      sub:'Mathematics teacher, educational content creator, founder and builder of educational solutions — combining teaching, content, code and writing.',
+      cta1:'Explore My Work', cta2:'Get in Touch', scroll:'Scroll'
+    },
+    about:{
+      label:'About', title:'My story with teaching',
+      p1:'I started as a <strong>mathematics teacher</strong>, simplifying concepts for students — then the field widened: educational content on YouTube, founding <strong>Al-Forsan Academy</strong>, building educational software and games, writing about parenting, and hosting <strong>Kwiker Podcast</strong>.',
+      p2:'One idea connects all of it: learning deserves a better experience — clearer, closer to people, and more human.',
+      roles:'Roles'
+    },
+    lessons:{
+      label:'Private Lessons',
+      title:'Mathematics — Online & In-person',
+      desc:'One-to-one and group mathematics lessons for preparatory stage students — online or in-person, whichever fits you. Booking via WhatsApp.',
+      online:'Online',
+      onsite:'In-person',
+      bookTitle:'Book now',
+      bookDesc:'Booking is via WhatsApp — pick your grade and mode (online or in-person), then send a message.',
+      bookCta:'Book via WhatsApp',
+      gradeSubject:'Mathematics · Algebra & Geometry',
+      grades:[
+        { name:'Grade 7 · 1st Prep' },
+        { name:'Grade 8 · 2nd Prep' },
+        { name:'Grade 9 · 3rd Prep' }
+      ]
+    },
+    projects:{
+      label:'Projects', title:'What I’m building', desc:'Every project here is ready to grow into its own page.',
+      filters:{ all:'All', live:'Live Now', dev:'In Progress' }
+    },
+    work:{ label:'Ongoing Work', title:'Direct entries', desc:'Each main activity has its own entry point on this site.' },
+    news:{
+      label:'Latest Updates', title:'Journal',
+      emptyTitle:'The journal is ready',
+      emptyDesc:'This section is built to hold articles, news and updates — but the real content isn’t here yet. I won’t publish placeholder articles or invented information. Waiting for your first post.',
+      cta:'Latest Updates'
+    },
+    connect:{ label:'Follow', title:'Where to find me', desc:'Direct links to my real accounts and platforms.' },
+    contact:{ title:'Let’s talk', desc:'Teaching, content creation, educational projects, software development, or media and podcast collaborations.', cta1:'Message on WhatsApp', cta2:'LinkedIn' },
+    status:{ live:'Live', dev:'In progress', soon:'Coming soon', view:'Visit', soon_label:'Coming soon' },
+    footer:{ left:'© 2025 Abdelrahman Mohamed Fawzy', right:'Crafted with care', top:'Back to top' },
+    lang:'ع'
+  }
+};
+
+/* =========================================================
+   ICONS
+   ========================================================= */
+const ICONS = {
+  youtube:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.9-.5-5.7c-.3-1-1.1-1.8-2.1-2.1C18.6 3.7 12 3.7 12 3.7s-6.6 0-8.4.5c-1 .3-1.8 1.1-2.1 2.1C1 8.1 1 12 1 12s0 3.9.5 5.7c.3 1 1.1 1.8 2.1 2.1 1.8.5 8.4.5 8.4.5s6.6 0 8.4-.5c1-.3 1.8-1.1 2.1-2.1.5-1.8.5-5.7.5-5.7zM9.8 15.4V8.6l6 3.4-6 3.4z"/></svg>',
+  spotify:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a11 11 0 100 22 11 11 0 000-22zm5 15.9a.8.8 0 01-1.1.3c-3-1.8-6.8-2.2-11.2-1.2a.8.8 0 01-.4-1.6c4.9-1.1 9-.6 12.4 1.4.4.2.5.7.3 1.1zm1.3-3a1 1 0 01-1.4.3c-3.4-2.1-8.6-2.7-12.6-1.5a1 1 0 11-.6-1.9c4.6-1.4 10.3-.7 14.2 1.7.5.3.6 1 .4 1.4zm.1-3.1C14.6 8.4 8 8.2 4.3 9.3a1.2 1.2 0 11-.7-2.3C7.9 5.7 15.2 5.9 19.7 8.6a1.2 1.2 0 01-1.2 2.2z"/></svg>',
+  linkedin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11 21 14v7h-4v-6.2c0-1.5-.03-3.4-2.07-3.4-2.07 0-2.39 1.6-2.39 3.3V21H9z"/></svg>',
+  facebook:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.5 2.9h-2.3v7A10 10 0 0022 12z"/></svg>',
+  instagram:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4a3.9 3.9 0 01-1.4-.9 3.9 3.9 0 01-.9-1.4c-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.2A6.6 6.6 0 1018.6 12 6.6 6.6 0 0012 5.4zm0 10.9A4.3 4.3 0 1116.3 12 4.3 4.3 0 0112 16.3zm6.9-11.2a1.5 1.5 0 11-1.5-1.5 1.5 1.5 0 011.5 1.5z"/></svg>',
+  whatsapp:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2z"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>'
+};
+
+/* =========================================================
+   STATE + RENDER
+   ========================================================= */
+let LANG = localStorage.getItem('lang') || 'ar';
+let PROJ_FILTER = 'all';
+const app = document.getElementById('app');
+const navLinks = document.getElementById('navLinks');
+const mobileMenu = document.getElementById('mobileMenu');
+const langBtn = document.getElementById('langBtn');
+
+const t = () => I18N[LANG];
+
+function navHTML(){
+  const n = t().nav;
+  return Object.entries(n).map(([k,v]) =>
+    `<a class="nav__link" href="#${k}" data-nav="${k}">${v}</a>`
+  ).join('');
+}
+function mobileHTML(){
+  const n = t().nav;
+  return Object.entries(n).map(([k,v]) =>
+    `<a href="#${k}" data-nav="${k}">${v}</a>`
+  ).join('');
+}
+
+function statusBadge(s){
+  const st = t().status;
+  if(s==='live') return `<span class="badge badge--live">${st.live}</span>`;
+  if(s==='dev')  return `<span class="badge badge--soon">${st.dev}</span>`;
+  return `<span class="badge badge--soon">${st.soon}</span>`;
+}
+
+function projectsHTML(){
+  const filtered = PROJECTS.filter(p => {
+    if(PROJ_FILTER === 'all') return true;
+    if(PROJ_FILTER === 'live') return p.status === 'live';
+    return p.status !== 'live';
+  });
+
+  return filtered.map(p=>{
+    const c = p[LANG];
+    const footLabel = p.cta ? p.cta[LANG] : t().status.view;
+    const foot = p.url
+      ? `<a class="card__foot" href="${p.url}" target="_blank" rel="noopener"><span class="dot"></span>${footLabel}${ICONS.arrow}</a>`
+      : `<span class="card__foot" style="opacity:.55"><span class="dot"></span>${t().status.soon_label}</span>`;
+    return `<article class="card is-in" data-tilt>
+      <div>
+        <div class="card__top"><span class="card__idx">${p.num}</span>${statusBadge(p.status)}</div>
+        <div class="card__body"><h3>${c.title}</h3><p>${c.desc}</p></div>
+      </div>
+      ${foot}
+    </article>`;
+  }).join('');
+}
+
+function gradesHTML(){
+  const L = t().lessons;
+  const glyphs = ['∑','π','√'];
+  return L.grades.map((g, idx)=>`
+    <article class="grade" data-reveal>
+      <div class="grade__top">
+        <span class="grade__num">0${idx+1}</span>
+        <span class="grade__glyph">${glyphs[idx]}</span>
+      </div>
+      <h3 class="grade__title">${g.name}</h3>
+      <p class="grade__subject">${L.gradeSubject}</p>
+      <div class="mode-badges">
+        <span class="mode mode--online">${L.online}</span>
+        <span class="mode mode--onsite">${L.onsite}</span>
+      </div>
+    </article>
+  `).join('');
+}
+
+function workHTML(){
+  return WORK.map(w=>{
+    const c = w[LANG];
+    return `<div class="row" data-reveal>
+      <span class="row__num">${w.n}</span>
+      <h3 class="row__title">${c.t}</h3>
+      <span class="row__meta ${w.live?'live':''}">${c.m}</span>
+      <p class="row__desc">${c.d}</p>
+    </div>`;
+  }).join('');
+}
+
+function socialHTML(){
+  return SOCIAL.map(s=>`
+    <a href="${s.url}" target="_blank" rel="noopener" data-reveal>
+      <span class="name">${ICONS[s.id]||''}${s.label}</span>
+      <span class="arrow">↗</span>
+    </a>`).join('');
+}
+
+function render(){
+  const i = t();
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG==='ar' ? 'rtl' : 'ltr';
+  document.querySelector('[data-brand]').textContent = i.brand;
+  langBtn.textContent = i.lang;
+  document.querySelector('[data-footer-left]').textContent = i.footer.left;
+  document.querySelector('[data-footer-right]').textContent = i.footer.right;
+  document.querySelector('[data-top-label]').textContent = i.footer.top;
+  navLinks.innerHTML = navHTML();
+  mobileMenu.innerHTML = mobileHTML();
+
+  app.innerHTML = `
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero__bg"></div>
+    <div class="hero__grid"></div>
+    <div class="hero__glyphs" aria-hidden="true">
+      <span style="top:18%;inset-inline-start:8%">∑</span>
+      <span style="top:64%;inset-inline-start:72%">π</span>
+      <span style="top:76%;inset-inline-start:22%">∞</span>
+      <span style="top:32%;inset-inline-start:84%">√</span>
+    </div>
+    <div class="hero__inner">
+      <span class="kicker" data-hero>${i.hero.kicker}</span>
+      <p class="hero__name" data-hero>${i.hero.name}</p>
+      <h1 class="hero__title">
+        ${i.hero.lines.map((l)=>`<em><span data-hero>${l}</span></em>`).join('')}
+      </h1>
+      <p class="hero__sub" data-hero>${i.hero.sub}</p>
+      <div class="hero__cta">
+        <a href="#projects" data-nav="projects" class="btn btn--primary btn--arrow" data-hero>${i.hero.cta1}${ICONS.arrow}</a>
+        <a href="#contact" data-nav="contact" class="btn btn--ghost" data-hero>${i.hero.cta2}</a>
+      </div>
+    </div>
+    <div class="hero__scroll"><i></i>${i.hero.scroll}</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap about__grid">
+      <div class="about__portrait has-image" data-reveal>
+        <img src="${PORTRAIT_URL}" alt="${i.hero.name}" loading="lazy" onerror="this.style.display='none'" />
+        ${ICONS.user}
+      </div>
+      <div class="about__body">
+        <div class="sec-head__label" data-reveal>${i.about.label}</div>
+        <h2 class="sec-title" data-reveal style="margin-bottom:1.4rem">${i.about.title}</h2>
+        <p data-reveal>${i.about.p1}</p>
+        <p data-reveal>${i.about.p2}</p>
+        <div class="roles-wrap" data-reveal>
+          <span class="roles-title">${i.about.roles}</span>
+          <div class="roles">
+            ${ROLES[LANG].map(r=>`<span class="role">${r}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LESSONS -->
+  <section class="section" id="lessons" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-head__label" data-reveal>${i.lessons.label}</div>
+          <h2 class="sec-title" data-reveal>${i.lessons.title}</h2>
+        </div>
+        <p class="sec-desc" data-reveal>${i.lessons.desc}</p>
+      </div>
+      <div class="grades-grid">${gradesHTML()}</div>
+      <div class="booking" data-reveal>
+        <div>
+          <h3>${i.lessons.bookTitle}</h3>
+          <p>${i.lessons.bookDesc}</p>
+        </div>
+        <a href="${LESSONS_BOOK_URL}" target="_blank" rel="noopener" class="btn btn--primary btn--wa">
+          ${ICONS.whatsapp} ${i.lessons.bookCta}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-head__label" data-reveal>${i.projects.label}</div>
+          <h2 class="sec-title" data-reveal>${i.projects.title}</h2>
+        </div>
+        <p class="sec-desc" data-reveal>${i.projects.desc}</p>
+      </div>
+      <div class="filter-bar" data-reveal role="tablist" aria-label="Filter projects">
+        <button class="filter-btn ${PROJ_FILTER==='all'?'is-active':''}" data-filter="all">${i.projects.filters.all}</button>
+        <button class="filter-btn ${PROJ_FILTER==='live'?'is-active':''}" data-filter="live">${i.projects.filters.live}</button>
+        <button class="filter-btn ${PROJ_FILTER==='dev'?'is-active':''}" data-filter="dev">${i.projects.filters.dev}</button>
+      </div>
+      <div class="proj-grid" id="projGrid">${projectsHTML()}</div>
+    </div>
+  </section>
+
+  <!-- ONGOING WORK -->
+  <section class="section" id="work" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-head__label" data-reveal>${i.work.label}</div>
+          <h2 class="sec-title" data-reveal>${i.work.title}</h2>
+        </div>
+        <p class="sec-desc" data-reveal>${i.work.desc}</p>
+      </div>
+      <div class="rows">${workHTML()}</div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="section" id="news" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-head__label" data-reveal>${i.news.label}</div>
+          <h2 class="sec-title" data-reveal>${i.news.title}</h2>
+        </div>
+      </div>
+      <div class="news-empty" data-reveal>
+        <h3>${i.news.emptyTitle}</h3>
+        <p>${i.news.emptyDesc}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECT -->
+  <section class="section" id="connect" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-head__label" data-reveal>${i.connect.label}</div>
+          <h2 class="sec-title" data-reveal>${i.connect.title}</h2>
+        </div>
+        <p class="sec-desc" data-reveal>${i.connect.desc}</p>
+      </div>
+      <div class="social">${socialHTML()}</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="wrap contact__inner">
+      <h2 data-reveal>${i.contact.title}</h2>
+      <p data-reveal>${i.contact.desc}</p>
+      <div class="contact__cta" data-reveal>
+        <a href="${SOCIAL.find(s=>s.id==='whatsapp').url}" target="_blank" rel="noopener" class="btn btn--primary">${i.contact.cta1}</a>
+        <a href="${SOCIAL.find(s=>s.id==='linkedin').url}" target="_blank" rel="noopener" class="btn btn--ghost">${i.contact.cta2}</a>
+      </div>
+    </div>
+  </section>`;
+
+  initFilters();
+  initMotion();
+  initCardTilt();
+  initNavLinks();
+  initScrollSpy();
+}
+
+/* =========================================================
+   PROJECT FILTERS
+   ========================================================= */
+function initFilters(){
+  document.querySelectorAll('[data-filter]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      PROJ_FILTER = btn.dataset.filter;
+      document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('is-active', b===btn));
+      const grid = document.getElementById('projGrid');
+      grid.innerHTML = projectsHTML();
+      initCardTilt();
+      if(typeof gsap !== 'undefined'){
+        gsap.fromTo('#projGrid .card', { opacity:0, y:16 }, { opacity:1, y:0, duration:.45, stagger:.05, ease:'power2.out' });
+      }
+    });
+  });
+}
+
+/* =========================================================
+   MOTION
+   ========================================================= */
+let lenis = null;
+function initMotion(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasGSAP = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+
+  if(reduce || !hasGSAP){
+    document.querySelectorAll('[data-reveal],[data-hero]').forEach(el=>el.classList.add('is-in'));
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.getAll().forEach(st => st.kill());
+
+  if(typeof Lenis !== 'undefined' && !lenis){
+    lenis = new Lenis({ duration:1.1, smoothWheel:true });
+    function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+    lenis.on('scroll', ScrollTrigger.update);
+  }
+
+  gsap.set('[data-hero]', { opacity:0, y:26 });
+  gsap.to('[data-hero]', {
+    opacity:1, y:0, duration:1.05, stagger:.07, ease:'power3.out', delay:.12
+  });
+
+  ScrollTrigger.batch('[data-reveal]', {
+    start:'top 88%',
+    onEnter: batch => gsap.to(batch, { opacity:1, y:0, duration:.85, stagger:.07, ease:'power3.out', overwrite:true }),
+    once:true
+  });
+
+  gsap.to('.hero__glyphs', {
+    yPercent:-16, ease:'none',
+    scrollTrigger:{ trigger:'.hero', start:'top top', end:'bottom top', scrub:true }
+  });
+  gsap.to('.hero__inner', {
+    yPercent:12, opacity:.35, ease:'none',
+    scrollTrigger:{ trigger:'.hero', start:'top top', end:'bottom top', scrub:true }
+  });
+
+  ScrollTrigger.refresh();
+}
+
+/* card cursor glow */
+function initCardTilt(){
+  document.querySelectorAll('.card').forEach(c=>{
+    c.addEventListener('pointermove', e=>{
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', ((e.clientX-r.left)/r.width*100)+'%');
+      c.style.setProperty('--my', ((e.clientY-r.top)/r.height*100)+'%');
+    });
+  });
+}
+
+/* =========================================================
+   NAV & SCROLL SPY
+   ========================================================= */
+function initNavLinks(){
+  document.querySelectorAll('[data-nav]').forEach(a=>{
+    a.addEventListener('click', e=>{
+      const href = a.getAttribute('href');
+      if(!href || !href.startsWith('#')) return;
+      const target = document.querySelector(href);
+      if(!target) return;
+      e.preventDefault();
+      mobileMenu.classList.remove('open');
+      document.getElementById('burger').classList.remove('open');
+      document.getElementById('burger').setAttribute('aria-expanded','false');
+      if(lenis) lenis.scrollTo(target, { offset:-30 });
+      else target.scrollIntoView({ behavior:'smooth' });
+    });
+  });
+}
+
+function initScrollSpy(){
+  const sections = ['home','about','lessons','projects','work','news','contact']
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+
+  const updateActive = () => {
+    const scrollPos = window.scrollY + window.innerHeight * 0.35;
+    let current = 'home';
+    for(const sec of sections){
+      if(scrollPos >= sec.offsetTop) current = sec.id;
+    }
+    document.querySelectorAll('[data-nav]').forEach(link=>{
+      link.classList.toggle('is-active', link.dataset.nav === current);
+    });
+  };
+  window.addEventListener('scroll', updateActive, { passive:true });
+  updateActive();
+}
+
+window.addEventListener('scroll', ()=>{
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  const p = max > 0 ? h.scrollTop / max : 0;
+  document.getElementById('progress').style.width = (p*100)+'%';
+  document.getElementById('nav').classList.toggle('is-scrolled', h.scrollTop > 40);
+}, { passive:true });
+
+window.addEventListener('pointermove', e=>{
+  document.documentElement.style.setProperty('--cx', e.clientX + 'px');
+  document.documentElement.style.setProperty('--cy', e.clientY + 'px');
+}, { passive:true });
+
+document.getElementById('backTop').addEventListener('click', ()=>{
+  if(lenis) lenis.scrollTo(0);
+  else window.scrollTo({ top:0, behavior:'smooth' });
+});
+
+document.getElementById('burger').addEventListener('click', function(){
+  const open = mobileMenu.classList.toggle('open');
+  this.classList.toggle('open', open);
+  this.setAttribute('aria-expanded', String(open));
+});
+
+langBtn.addEventListener('click', ()=>{
+  LANG = LANG === 'ar' ? 'en' : 'ar';
+  localStorage.setItem('lang', LANG);
+  render();
+});
+
+/* =========================================================
+   BOOT
+   ========================================================= */
+render();
+</script>
+</body>
+</html>
